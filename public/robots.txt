@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smitpanchal.dev/sitemap.xml

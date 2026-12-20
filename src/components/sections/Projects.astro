@@ -1,0 +1,63 @@
+---
+import { getAllProjects } from '../../data/projects';
+import ProjectCard from '../ui/ProjectCard';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
+
+const projects = getAllProjects();
+---
+
+<section id="projects" class="py-20 sm:py-28 relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col items-center text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 mb-3">
+        02 // Practical Implementation
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight">
+        Featured Projects &amp; Security Labs
+      </h2>
+      <p class="mt-4 text-slate-400 max-w-2xl text-base sm:text-lg">
+        Hands-on implementations spanning multi-VM SOC &amp; threat detection pipelines and Arduino-based embedded hardware systems.
+      </p>
+    </div>
+
+    <!-- Verified Lab & Implementation Banner -->
+    <div class="mb-12 p-4 sm:p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="p-2 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20 flex-shrink-0">
+          <ShieldCheck className="w-5 h-5" />
+        </div>
+        <div class="text-xs text-slate-300">
+          <span class="font-semibold text-white">Hands-On Lab &amp; Build Focus:</span> Each project documents the actual architecture, tool integration (Wazuh, Zeek, Suricata, ELK, Filebeat, Arduino), and technical workflow implemented in my academic and DIY builds.
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-mono text-slate-400 whitespace-nowrap self-end sm:self-auto">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>{projects.length} Core Projects Documented</span>
+      </div>
+    </div>
+
+    <!-- Project Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+      {projects.map((project, index) => (
+        <ProjectCard client:visible project={project} index={index} />
+      ))}
+    </div>
+
+    <!-- Bottom Deep Dive Banner -->
+    <div class="mt-16 text-center">
+      <p class="text-slate-400 text-sm mb-4">
+        Want to inspect the 5-stage SOC data flow pipeline and hardware architecture details?
+      </p>
+      <a
+        href="/projects"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-white font-medium text-xs uppercase tracking-wider transition-all"
+      >
+        <span>Browse All Project Case Studies</span>
+        <ArrowRight className="w-4 h-4 text-blue-400" />
+      </a>
+    </div>
+
+  </div>
+</section>

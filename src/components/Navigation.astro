@@ -1,0 +1,217 @@
+---
+import { Github, Linkedin, Mail } from 'lucide-react';
+
+const navItems = [
+  { name: 'About', href: '#about' },
+  { name: 'Labs & Edu', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Contact', href: '#contact' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#090d16]/85 backdrop-blur-xl border-b border-slate-800/80 transition-all duration-300" id="main-header">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-20">
+      
+      <!-- Brand Logo / Name -->
+      <a href="/#hero" class="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg p-1">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-display font-bold text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200">
+          SP
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-base tracking-tight text-white group-hover:text-blue-400 transition-colors">
+            Smit Panchal
+          </span>
+          <span class="text-xs text-slate-400 font-mono tracking-wider">
+            smit.sec • Cyber Security
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-slate-800/80" aria-label="Main Navigation">
+        <a
+          href="/#hero"
+          class="nav-link px-4 py-1.5 rounded-full text-xs uppercase tracking-wider font-semibold text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all"
+        >
+          Home
+        </a>
+        {navItems.map((item) => (
+          <a
+            href={`/${item.href}`}
+            class="nav-link px-4 py-1.5 rounded-full text-xs uppercase tracking-wider font-semibold text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all"
+          >
+            {item.name}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Right CTAs & Socials -->
+      <div class="hidden md:flex items-center gap-3">
+        <!-- Social Icons -->
+        <a
+          href="https://github.com/smitpanchal2812-beep"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-2 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg border border-transparent hover:border-slate-700/60 transition-all"
+          aria-label="GitHub Profile (smitpanchal2812-beep)"
+          title="GitHub: smitpanchal2812-beep"
+        >
+          <Github className="w-4 h-4" />
+        </a>
+        <a
+          href="https://www.linkedin.com/in/smit-panchal-286485407"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-2 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg border border-transparent hover:border-slate-700/60 transition-all"
+          aria-label="LinkedIn Profile"
+          title="LinkedIn Profile"
+        >
+          <Linkedin className="w-4 h-4" />
+        </a>
+
+        <!-- Contact CTA Button -->
+        <a
+          href="/#contact"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-500 active:scale-95 transition-all shadow-sm shadow-blue-600/30 border border-blue-400/20"
+        >
+          <Mail className="w-3.5 h-3.5" />
+          <span>Connect</span>
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        id="mobile-menu-button"
+        class="lg:hidden p-2.5 rounded-lg text-slate-300 hover:text-white bg-slate-900/80 border border-slate-800 hover:border-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5 block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden border-b border-slate-800 bg-[#090d16]/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-3 transition-all animate-fade-in">
+    <div class="flex flex-col space-y-1">
+      <a
+        href="/#hero"
+        class="mobile-nav-link px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition-colors"
+      >
+        Home
+      </a>
+      {navItems.map((item) => (
+        <a
+          href={`/${item.href}`}
+          class="mobile-nav-link px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-slate-800/70 hover:text-white transition-colors"
+        >
+          {item.name}
+        </a>
+      ))}
+    </div>
+
+    <div class="pt-3 border-t border-slate-800/80 flex flex-col gap-3">
+      <a
+        href="/#contact"
+        class="mobile-nav-link w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-white bg-blue-600 hover:bg-blue-500 transition-colors"
+      >
+        <Mail className="w-4 h-4" />
+        <span>Contact / Internships</span>
+      </a>
+
+      <div class="flex items-center justify-center gap-4 pt-1">
+        <a
+          href="https://github.com/smitpanchal2812-beep"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors"
+        >
+          <Github className="w-4 h-4" />
+          <span>GitHub</span>
+        </a>
+        <span class="text-slate-700">•</span>
+        <a
+          href="https://www.linkedin.com/in/smit-panchal-286485407"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors"
+        >
+          <Linkedin className="w-4 h-4" />
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const openIcon = document.getElementById('menu-icon-open');
+  const closeIcon = document.getElementById('menu-icon-close');
+
+  const toggleMenu = () => {
+    const isHidden = mobileMenu?.classList.toggle('hidden');
+    const isExpanded = !isHidden;
+    menuButton?.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+    if (isExpanded) {
+      openIcon?.classList.add('hidden');
+      openIcon?.classList.remove('block');
+      closeIcon?.classList.add('block');
+      closeIcon?.classList.remove('hidden');
+    } else {
+      openIcon?.classList.add('block');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      closeIcon?.classList.remove('block');
+    }
+  };
+
+  menuButton?.addEventListener('click', toggleMenu);
+
+  // Close when clicking mobile links
+  const mobileLinks = mobileMenu?.querySelectorAll('.mobile-nav-link');
+  mobileLinks?.forEach((link) => {
+    link.addEventListener('click', () => {
+      mobileMenu?.classList.add('hidden');
+      openIcon?.classList.add('block');
+      openIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      closeIcon?.classList.remove('block');
+      menuButton?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Active section indicator on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    const scrollPosition = window.scrollY + 100;
+
+    sections.forEach((section) => {
+      const sectionTop = (section as HTMLElement).offsetTop;
+      const sectionHeight = (section as HTMLElement).offsetHeight;
+      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+        current = section.getAttribute('id') || '';
+      }
+    });
+
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      if (href.endsWith(`#${current}`) || (current === 'hero' && href.endsWith('#hero'))) {
+        link.classList.add('bg-blue-600/20', 'text-blue-300', 'border', 'border-blue-500/30');
+      } else {
+        link.classList.remove('bg-blue-600/20', 'text-blue-300', 'border', 'border-blue-500/30');
+      }
+    });
+  });
+</script>

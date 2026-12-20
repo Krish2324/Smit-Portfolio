@@ -1,0 +1,57 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+import { getAllProjects } from '../../data/projects';
+import ProjectCard from '../../components/ui/ProjectCard';
+import { ArrowLeft } from 'lucide-react';
+
+const projects = getAllProjects();
+---
+
+<Layout
+  title="Cyber Security & Embedded Projects | Smit Panchal"
+  description="Explore practical implementations in network security monitoring, Wazuh & ELK SOC labs, Suricata/Zeek IDS pipelines, and Arduino embedded robotics."
+  canonicalUrl="/projects"
+>
+  <Navigation />
+
+  <main class="pt-24 sm:pt-32 pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumbs -->
+      <div class="mb-8">
+        <a
+          href="/#projects"
+          class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4 text-blue-400" />
+          <span>Back to Home</span>
+        </a>
+      </div>
+
+      <!-- Page Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 mb-3">
+          02 // Practical Implementation
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-display font-bold text-white tracking-tight">
+          Security Lab &amp; Hardware Case Studies
+        </h1>
+        <p class="mt-4 text-slate-400 text-base sm:text-lg">
+          Detailed documentation on multi-VM SOC data flow pipelines, SIEM/IDS integration, and embedded robotics builds.
+        </p>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        {projects.map((project, index) => (
+          <ProjectCard client:visible project={project} index={index} />
+        ))}
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

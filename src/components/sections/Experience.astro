@@ -1,0 +1,217 @@
+---
+import { labExperiences, education, focusTracks, workEthic } from '../../data/experience';
+import { Shield, GraduationCap, Compass, CheckCircle2, MapPin, Calendar } from 'lucide-react';
+---
+
+<section id="experience" class="py-20 sm:py-28 relative bg-slate-950/60 border-y border-slate-800/80">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col items-center text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 mb-3">
+        Labs, Education &amp; Work Ethic
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight">
+        SOC Lab Experience &amp; Academic Background
+      </h2>
+      <p class="mt-4 text-slate-400 max-w-2xl text-base sm:text-lg">
+        Hands-on security lab deployments, academic foundation in Cyber Security, and structured engineering discipline.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      
+      <!-- Left Column: Hands-On SOC Lab Timeline (7 cols) -->
+      <div class="lg:col-span-7 space-y-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400">
+            <Shield className="w-5 h-5" />
+          </div>
+          <h3 class="text-xl font-display font-bold text-white">Hands-On SOC &amp; Security Labs</h3>
+        </div>
+
+        {labExperiences.map((exp) => (
+          <div class="relative pl-6 sm:pl-8 border-l-2 border-blue-500/30 group">
+            <!-- Timeline Pin -->
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-[#090d16] border-2 border-blue-500 group-hover:scale-125 transition-transform" />
+
+            <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
+              <!-- Header -->
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-3">
+                <div>
+                  <h4 class="text-xl font-display font-bold text-white flex flex-wrap items-center gap-2">
+                    {exp.title}
+                    {exp.isCurrent && (
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                        Active Lab
+                      </span>
+                    )}
+                  </h4>
+                  <div class="text-blue-400 font-medium text-sm mt-0.5">
+                    {exp.context}
+                  </div>
+                </div>
+
+                <div class="flex flex-col sm:items-end text-xs text-slate-400 font-mono gap-1">
+                  <span class="flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                    {exp.duration}
+                  </span>
+                  <span class="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-slate-500" />
+                    {exp.location}
+                  </span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-400 italic mb-4">
+                {exp.summary}
+              </p>
+
+              <!-- Lab Responsibilities -->
+              <div class="space-y-2 mb-5">
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                  Practical Implementation &amp; Lab Work:
+                </div>
+                <ul class="space-y-2 text-sm text-slate-300">
+                  {exp.responsibilities.map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-blue-400 mt-1 flex-shrink-0 text-base leading-none">›</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- Key Lab Deliverables -->
+              <div class="mb-5 pt-4 border-t border-slate-800/80 space-y-2">
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                  Lab Stack Deliverables:
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-300">
+                  {exp.keyDeliverables.map((deliv) => (
+                    <li class="flex items-start gap-2">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 mt-0.5 flex-shrink-0" />
+                      <span>{deliv}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- Tech Stack Badges -->
+              <div class="pt-4 border-t border-slate-800/80">
+                <div class="flex flex-wrap gap-1.5">
+                  {exp.technologies.map((tech) => (
+                    <span class="px-2.5 py-1 text-xs font-mono bg-slate-800/90 text-slate-300 rounded-md border border-slate-700/60">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+
+        <!-- Work Ethic Cards -->
+        <div class="pt-4">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+              <CheckCircle2 className="w-5 h-5" />
+            </div>
+            <h3 class="text-xl font-display font-bold text-white">Work Ethic &amp; Core Strengths</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {workEthic.map((item) => (
+              <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-colors">
+                <div class="text-xs font-mono font-bold text-blue-400 mb-1">
+                  {item.number} // {item.category}
+                </div>
+                <h4 class="text-sm font-display font-bold text-white mb-1.5">{item.title}</h4>
+                <p class="text-xs text-slate-400 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Education & Readiness Tracks (5 cols) -->
+      <div class="lg:col-span-5 space-y-8">
+        
+        <!-- Education Cards -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-2 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+              <GraduationCap className="w-5 h-5" />
+            </div>
+            <h3 class="text-xl font-display font-bold text-white">Academic Education</h3>
+          </div>
+
+          <div class="space-y-4">
+            {education.map((edu) => (
+              <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 transition-all">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <div>
+                    <h4 class="text-base font-display font-bold text-white">{edu.institution}</h4>
+                    <p class="text-blue-400 text-sm font-medium mt-0.5">{edu.degree}</p>
+                    <p class="text-slate-300 text-xs mt-0.5">{edu.field}</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-blue-500/10 text-blue-300 border border-blue-500/20 whitespace-nowrap">
+                    {edu.duration}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-1.5 text-xs text-slate-500 font-mono mt-3">
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>{edu.location}</span>
+                </div>
+
+                {edu.highlights && (
+                  <div class="mt-4 pt-4 border-t border-slate-800/80">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">
+                      Core Security Focus:
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      {edu.highlights.map((item) => (
+                        <span class="px-2 py-0.5 text-[11px] bg-slate-800/60 text-slate-400 rounded border border-slate-700/50">
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Internship & Learning Focus -->
+        <div>
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">
+              <Compass className="w-5 h-5" />
+            </div>
+            <h3 class="text-xl font-display font-bold text-white">Internship Readiness</h3>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
+            {focusTracks.map((track) => (
+              <div class="flex items-start gap-3 pb-3 border-b border-slate-800/80 last:border-0 last:pb-0">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />
+                <div>
+                  <h4 class="text-sm font-display font-semibold text-white">{track.title}</h4>
+                  <p class="text-xs text-slate-400 mt-0.5">
+                    {track.subtitle} • <span class="text-slate-500">{track.type}</span>
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>

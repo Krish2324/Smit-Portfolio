@@ -1,0 +1,107 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalUrl?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title = "Smit Panchal | Cyber Security & SOC Analyst Portfolio",
+  description = "Focused and practical B.Sc. IT (Cyber Security) student with hands-on lab experience in network security monitoring, vulnerability assessment, and SOC workflows using open-source SIEM and IDS/IPS tools.",
+  image = "/project_soc_threat_lab.jpg",
+  canonicalUrl = "https://smitpanchal.dev",
+  type = "website"
+} = Astro.props;
+
+const siteUrl = "https://smitpanchal.dev";
+const fullCanonical = canonicalUrl.startsWith('http') ? canonicalUrl : `${siteUrl}${canonicalUrl}`;
+const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Smit Panchal",
+  "jobTitle": "B.Sc. IT (Cyber Security) Student | Aspiring SOC Analyst & Network Security Engineer",
+  "description": description,
+  "url": siteUrl,
+  "sameAs": [
+    "https://github.com/smitpanchal2812-beep",
+    "https://www.linkedin.com/in/smit-panchal-286485407"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Ahmedabad",
+    "addressRegion": "Gujarat",
+    "addressCountry": "India"
+  },
+  "knowsAbout": [
+    "SOC Monitoring",
+    "Wazuh",
+    "ELK Stack",
+    "Elasticsearch",
+    "Logstash",
+    "Kibana",
+    "Filebeat",
+    "Suricata",
+    "Zeek",
+    "Wireshark",
+    "Nmap",
+    "Kali Linux",
+    "Ubuntu Server",
+    "Network Security",
+    "Vulnerability Assessment",
+    "Log & Packet Analysis",
+    "Python"
+  ]
+};
+---
+
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content="Smit Panchal" />
+    <meta
+      name="keywords"
+      content="Smit Panchal, Cyber Security, SOC Analyst, Network Security Engineer, Wazuh, ELK Stack, Filebeat, Suricata, Zeek, Wireshark, Nmap, Kali Linux, Ubuntu Server, Ahmedabad, Gujarat"
+    />
+    <link rel="canonical" href={fullCanonical} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={fullCanonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullImage} />
+    <meta property="og:site_name" content="Smit Panchal Portfolio" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={fullCanonical} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={fullImage} />
+
+    <!-- Theme & Colors -->
+    <meta name="theme-color" content="#090d16" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- JSON-LD Structured Data -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body class="font-sans antialiased bg-[#090d16] text-slate-100 min-h-screen selection:bg-blue-600/30 selection:text-blue-200">
+    <slot />
+  </body>
+</html>

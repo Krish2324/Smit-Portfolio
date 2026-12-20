@@ -1,0 +1,84 @@
+---
+import { skillCategories } from '../../data/skills';
+import { Server, Shield, Terminal, Brain, Lock, Cpu } from 'lucide-react';
+
+const iconMap: Record<string, any> = {
+  Server,
+  Shield,
+  Terminal,
+  Brain,
+  Lock,
+  Cpu
+};
+---
+
+<section id="skills" class="py-20 sm:py-28 relative">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="flex flex-col items-center text-center mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 mb-3">
+        01 // Technical Arsenal
+      </div>
+      <h2 class="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight">
+        Technical Skills &amp; Security Stack
+      </h2>
+      <p class="mt-4 text-slate-400 max-w-2xl text-base sm:text-lg">
+        Open-source SIEM, IDS/IPS, packet inspection, multi-VM virtualization, Python ML workflows, and embedded hardware tooling.
+      </p>
+    </div>
+
+    <!-- Skills Category Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {skillCategories.map((category) => {
+        const IconComponent = iconMap[category.iconName] || Server;
+        return (
+          <div class="p-6 sm:p-7 rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-slate-700/80 hover:bg-slate-900/90 transition-all flex flex-col justify-between shadow-lg shadow-black/20 group">
+            
+            <div>
+              <!-- Category Header -->
+              <div class="flex items-center gap-3 mb-4">
+                <div class="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 group-hover:scale-105 transition-transform">
+                  <IconComponent className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 class="text-lg font-display font-bold text-white group-hover:text-blue-300 transition-colors">
+                    {category.title}
+                  </h3>
+                  <span class="text-[11px] font-mono text-slate-400">{category.subtitle}</span>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                {category.description}
+              </p>
+
+              <!-- Skill Pills -->
+              <div class="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    class={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
+                      skill.highlight
+                        ? 'bg-blue-600/15 text-blue-300 border border-blue-500/30 font-medium'
+                        : 'bg-slate-800/80 text-slate-300 border border-slate-700/60'
+                    }`}
+                  >
+                    {skill.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <!-- Footer indicator -->
+            <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-500">
+              <span>{category.skills.length} tools &amp; areas</span>
+              <span class="text-blue-400/80">Lab Practiced</span>
+            </div>
+
+          </div>
+        );
+      })}
+    </div>
+
+  </div>
+</section>

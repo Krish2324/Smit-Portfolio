@@ -1,0 +1,93 @@
+---
+import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-slate-800/80 bg-[#070a11] py-14">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-12">
+      
+      <!-- Brand & Bio -->
+      <div class="md:col-span-5 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-display font-bold text-white text-sm">
+            SP
+          </div>
+          <div>
+            <span class="font-display font-bold text-base text-white tracking-tight">Smit Panchal</span>
+            <span class="block text-xs font-mono text-slate-400">B.Sc. IT (Cyber Security) • Aspiring SOC Analyst</span>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+          Hands-on SOC lab builder focused on network security monitoring, SIEM &amp; IDS/IPS telemetry (Wazuh, ELK, Suricata, Zeek), and automated threat detection.
+        </p>
+      </div>
+
+      <!-- Quick Nav Links -->
+      <div class="md:col-span-3 space-y-2">
+        <div class="text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold mb-3">
+          Navigation
+        </div>
+        <ul class="space-y-1.5 text-xs text-slate-400">
+          <li><a href="/#about" class="hover:text-white transition-colors">About &amp; Work Ethic</a></li>
+          <li><a href="/#experience" class="hover:text-white transition-colors">Labs &amp; Education</a></li>
+          <li><a href="/#projects" class="hover:text-white transition-colors">Featured Projects</a></li>
+          <li><a href="/#skills" class="hover:text-white transition-colors">Technical Arsenal</a></li>
+          <li><a href="/#contact" class="hover:text-white transition-colors">Contact / Internships</a></li>
+        </ul>
+      </div>
+
+      <!-- Links & Credentials -->
+      <div class="md:col-span-4 space-y-3">
+        <div class="text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold mb-3">
+          Connect &amp; Profiles
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <a
+            href="https://github.com/smitpanchal2812-beep"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+          >
+            <Github className="w-3.5 h-3.5" />
+            <span>GitHub</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/smit-panchal-286485407"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-blue-400 hover:text-blue-300 transition-colors"
+          >
+            <Linkedin className="w-3.5 h-3.5" />
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="/#contact"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600/20 border border-blue-500/30 text-blue-300 hover:text-white transition-colors"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            <span>Get In Touch</span>
+          </a>
+        </div>
+        <div class="text-xs font-mono text-slate-500 pt-1">
+          Location: <span class="text-slate-400">Ahmedabad, Gujarat, India</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+      <div>
+        © {currentYear} Smit Panchal • Cyber Security Portfolio. Information provided is accurate to the best of my knowledge.
+      </div>
+      <div class="flex items-center gap-4">
+        <span>SOC Monitoring • SIEM • IDS/IPS</span>
+        <a href="#hero" class="p-2 rounded-lg bg-slate-900 border border-slate-800 hover:text-white transition-colors" title="Back to top">
+          <ArrowUp className="w-3.5 h-3.5" />
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

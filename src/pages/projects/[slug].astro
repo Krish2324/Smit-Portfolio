@@ -1,0 +1,316 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navigation from '../../components/Navigation.astro';
+import Footer from '../../components/Footer.astro';
+import { getAllProjects, type Project } from '../../data/projects';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ExternalLink,
+  Github,
+  CheckCircle2,
+  FlaskConical,
+  ShieldCheck,
+  Mail
+} from 'lucide-react';
+
+export function getStaticPaths() {
+  const projects = getAllProjects();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project }
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const allProjects = getAllProjects();
+const otherProjects = allProjects.filter((p) => p.slug !== project.slug);
+---
+
+<Layout
+  title={`${project.title} | Case Study by Smit Panchal`}
+  description={project.summary}
+  image={project.image}
+  canonicalUrl={`/projects/${project.slug}`}
+  type="article"
+>
+  <Navigation />
+
+  <main class="pt-24 sm:pt-32 pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Back Navigation & Breadcrumbs -->
+      <div class="mb-8 flex items-center justify-between">
+        <a
+          href="/#projects"
+          class="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-slate-400 hover:text-white transition-colors"
+        >
+          <ArrowLeft className="w-4 h-4 text-blue-400" />
+          <span>Back to Featured Projects</span>
+        </a>
+
+        <div class="flex items-center gap-2 text-xs font-mono text-slate-500">
+          <span>Case Study</span>
+          <span>/</span>
+          <span class="text-slate-300">{project.slug}</span>
+        </div>
+      </div>
+
+      <!-- Project Header / Title Block -->
+      <div class="p-8 sm:p-12 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl relative overflow-hidden mb-12">
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(37,99,235,0.15),transparent_60%)]" />
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-mono font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
+            {project.category}
+          </span>
+
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30">
+            <FlaskConical className="w-3.5 h-3.5" />
+            <span>{project.status}</span>
+          </span>
+
+          <span class="text-xs font-mono text-slate-500">
+            {project.organization}
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-display font-bold text-white tracking-tight leading-tight">
+          {project.title}
+        </h1>
+
+        <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-3xl">
+          {project.summary}
+        </p>
+
+        <!-- Project Meta Bar -->
+        <div class="mt-8 pt-8 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
+          <div>
+            <div class="text-slate-500 uppercase tracking-wider mb-1">Role</div>
+            <div class="text-white font-medium">{project.role}</div>
+          </div>
+          <div>
+            <div class="text-slate-500 uppercase tracking-wider mb-1">Scope</div>
+            <div class="text-white font-medium">{project.timeline}</div>
+          </div>
+          <div>
+            <div class="text-slate-500 uppercase tracking-wider mb-1">Context</div>
+            <div class="text-white font-medium">{project.organization}</div>
+          </div>
+          <div>
+            <div class="text-slate-500 uppercase tracking-wider mb-1">Track</div>
+            <div class="text-emerald-400 font-medium">{project.status}</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium text-xs uppercase tracking-wider transition-all shadow-md shadow-emerald-600/20"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>Visit Live Site</span>
+            </a>
+          )}
+
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs uppercase tracking-wider border border-slate-700 transition-all"
+            >
+              <Github className="w-4 h-4" />
+              <span>View Source Code</span>
+            </a>
+          )}
+
+          <a
+            href="/#contact"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-xs uppercase tracking-wider transition-all shadow-md shadow-blue-600/20"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Discuss This Project</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual / Preview -->
+      <div class="mb-14 rounded-3xl overflow-hidden border border-slate-800 bg-slate-950 shadow-2xl">
+        <img
+          src={project.image}
+          alt={project.title}
+          class="w-full h-auto max-h-[620px] object-cover object-top"
+        />
+        {project.screenshotsNotice && (
+          <div class="p-4 bg-slate-900/90 border-t border-slate-800 flex items-center gap-3 text-xs text-slate-400">
+            <ShieldCheck className="w-4 h-4 text-blue-400 flex-shrink-0" />
+            <span>{project.screenshotsNotice}</span>
+          </div>
+        )}
+      </div>
+
+      <!-- Key Metrics Row -->
+      <div class="mb-14 grid grid-cols-2 md:grid-cols-4 gap-4">
+        {project.metrics.map((metric) => (
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 text-left">
+            <div class="text-2xl sm:text-3xl font-display font-bold text-white tracking-tight">
+              {metric.value}
+            </div>
+            <div class="text-xs font-mono uppercase tracking-wider text-blue-400 mt-1">
+              {metric.label}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Problem vs Solution Deep Dive -->
+      <div class="mb-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="p-8 rounded-3xl bg-slate-900/70 border border-slate-800">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-xs font-mono font-semibold uppercase tracking-wider text-rose-400 mb-4">
+            The Challenge
+          </div>
+          <h3 class="text-2xl font-display font-bold text-white mb-4">
+            Problem Statement
+          </h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            {project.problemStatement}
+          </p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-slate-900/70 border border-slate-800">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-semibold uppercase tracking-wider text-emerald-400 mb-4">
+            The Implementation
+          </div>
+          <h3 class="text-2xl font-display font-bold text-white mb-4">
+            Lab &amp; System Execution
+          </h3>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+            {project.solution}
+          </p>
+        </div>
+      </div>
+
+      <!-- Data Flow Architecture Steps -->
+      {project.workflowSteps && (
+        <div class="mb-14 p-8 sm:p-10 rounded-3xl bg-slate-900/80 border border-slate-800">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono font-semibold uppercase tracking-wider text-blue-400 mb-4">
+            Data Flow Architecture
+          </div>
+          <h3 class="text-2xl font-display font-bold text-white mb-2">
+            5-Stage Monitoring &amp; Detection Pipeline
+          </h3>
+          <p class="text-sm text-slate-400 mb-8">
+            End-to-end telemetry flow from simulated multi-VM network traffic through SIEM, IDS/IPS, Filebeat, ELK + Python ML, and visual dashboarding.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {project.workflowSteps.map((ws) => (
+              <div class="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <span class="text-sm font-display font-bold text-blue-400 font-mono">
+                    {ws.step}
+                  </span>
+                  <h4 class="text-base font-display font-semibold text-white mt-2 mb-2">
+                    {ws.title}
+                  </h4>
+                  <p class="text-xs text-slate-400 leading-relaxed">
+                    {ws.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Detailed Contributions -->
+      <div class="mb-14 p-8 sm:p-10 rounded-3xl bg-slate-900/80 border border-slate-800">
+        <h3 class="text-2xl font-display font-bold text-white mb-6">
+          What Was Built &amp; Configured
+        </h3>
+        <ul class="space-y-3.5 text-sm sm:text-base text-slate-300">
+          {project.contributions.map((c) => (
+            <li class="flex items-start gap-3">
+              <CheckCircle2 className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
+              <span>{c}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Technical Decisions -->
+      <div class="mb-14 p-8 sm:p-10 rounded-3xl bg-slate-900/80 border border-slate-800">
+        <h3 class="text-2xl font-display font-bold text-white mb-6">
+          Architectural Decisions
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {project.technicalDecisions.map((decision) => (
+            <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+              <h4 class="text-base font-display font-semibold text-blue-300 mb-2">
+                {decision.title}
+              </h4>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                {decision.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Technologies Used Badges -->
+      <div class="mb-14 p-8 sm:p-10 rounded-3xl bg-slate-900/80 border border-slate-800">
+        <h3 class="text-xl font-display font-bold text-white mb-4">
+          Tools &amp; Technologies Utilized
+        </h3>
+        <div class="flex flex-wrap gap-2">
+          {project.technologies.map((tech) => (
+            <span class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-800 text-slate-200 border border-slate-700">
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <!-- Other Case Studies Navigation -->
+      <div class="mt-16 pt-12 border-t border-slate-800">
+        <h3 class="text-xl font-display font-bold text-white mb-6">
+          Explore Other Projects
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {otherProjects.map((p) => (
+            <a
+              href={`/projects/${p.slug}`}
+              class="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 hover:bg-slate-800/50 transition-all group"
+            >
+              <div class="text-[10px] font-mono uppercase tracking-wider text-blue-400 font-semibold mb-1">
+                {p.category}
+              </div>
+              <h4 class="text-base font-display font-bold text-white group-hover:text-blue-300 transition-colors">
+                {p.title}
+              </h4>
+              <p class="mt-2 text-xs text-slate-400 line-clamp-2">
+                {p.summary}
+              </p>
+              <div class="mt-4 flex items-center gap-1.5 text-xs text-blue-400 font-medium group-hover:translate-x-1 transition-transform">
+                <span>Read case study</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
